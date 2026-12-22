@@ -57,12 +57,12 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/WebFullRelease2.loader.js";
+      var loaderUrl = buildUrl + "/WebFullRelease3.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebFullRelease2.data.unityweb",
-        frameworkUrl: buildUrl + "/WebFullRelease2.framework.js.unityweb",
-        codeUrl: buildUrl + "/WebFullRelease2.wasm.unityweb",
+        dataUrl: buildUrl + "/WebFullRelease3.data.unityweb",
+        frameworkUrl: buildUrl + "/WebFullRelease3.framework.js.unityweb",
+        codeUrl: buildUrl + "/WebFullRelease3.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "vr-ntu-library",
@@ -118,6 +118,7 @@
       var script = document.createElement("script");
       script.src = loaderUrl;
       script.onload = () => {
+      config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
         createUnityInstance(canvas, config, (progress) => {
           document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
               }).then((unityInstance) => {
